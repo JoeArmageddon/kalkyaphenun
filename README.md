@@ -168,6 +168,8 @@ npm test
 
 The repository includes `vercel.json` for Vercel from the repo root.
 
+Both the repo-root `vercel.json` and `frontend/vercel.json` use `npm run build` instead of `npm run build --workspace frontend` so deployment works whether the Vercel project root is the repository root or the `frontend` directory.
+
 Set these Vercel environment variables:
 
 ```bash
