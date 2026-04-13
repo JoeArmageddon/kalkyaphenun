@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Grid3X3, Menu, Shirt, Sparkles, UserRound } from 'lucide-react';
+import { Grid3X3, Shirt, Sparkles } from 'lucide-react';
 
 const nav = [
   { href: '/', label: 'Stylist', Icon: Sparkles },
@@ -16,24 +16,10 @@ export function AppShell({ children }) {
   return (
     <main className="atelier-shell">
       <header className="fixed left-0 right-0 top-0 z-40">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-          <button
-            type="button"
-            className="grid h-10 w-10 place-items-center rounded-[8px] text-mist transition hover:bg-white/5 hover:text-paper"
-            aria-label="Open menu"
-          >
-            <Menu size={20} strokeWidth={1.4} />
-          </button>
-          <Link href="/" className="text-sm font-light uppercase text-paper">
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-5 py-5 sm:px-8">
+          <Link href="/" className="text-center text-sm font-light uppercase text-paper">
             Kal Kya Pehnun
           </Link>
-          <button
-            type="button"
-            className="grid h-10 w-10 place-items-center rounded-[8px] text-mist transition hover:bg-white/5 hover:text-paper"
-            aria-label="Personal profile"
-          >
-            <UserRound size={19} strokeWidth={1.35} />
-          </button>
         </div>
       </header>
 
