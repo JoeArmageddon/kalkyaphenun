@@ -1,12 +1,12 @@
 'use client';
 
-import { Heart, Shirt, UploadCloud } from 'lucide-react';
+import { Heart, Shirt, Trash2, UploadCloud } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 
 import { AppShell } from '@/components/AppShell';
 import { LoadingStrip } from '@/components/LoadingStrip';
-import { api, getLatestOutfits } from '@/lib/api';
+import { api, getLatestOutfits, removeLatestOutfit } from '@/lib/api';
 
 export default function OutfitResultsPage() {
   const router = useRouter();
@@ -15,6 +15,7 @@ export default function OutfitResultsPage() {
   const [tryOnImage, setTryOnImage] = useState('');
   const [loading, setLoading] = useState(true);
   const [tryingOn, setTryingOn] = useState(false);
+  const [deletingId, setDeletingId] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -63,6 +64,35 @@ export default function OutfitResultsPage() {
     }
   };
 
+  const deleteOutfit = async (outfit) => {
+    if (!window.confirm('Delete this look from your saved results?')) {
+      return;
+    }
+
+    setDeletingId(outfit._id);
+    setError('');
+
+    try {
+      await api.deleteOutfit(outfit._id);
+
+      setOutfits((current) => {
+        const next = current.filter((item) => item._id !== outfit._id);
+        setSelectedOutfit((selected) => (selected?._id === outfit._id ? next[0] || null : selected));
+        return next;
+      });
+
+      removeLatestOutfit(outfit._id);
+
+      if (selectedOutfit?._id === outfit._id) {
+        setTryOnImage('');
+      }
+    } catch (caughtError) {
+      setError(caughtError.message);
+    } finally {
+      setDeletingId('');
+    }
+  };
+
   return (
     <AppShell>
       <section className="space-y-8">
@@ -99,17 +129,31 @@ export default function OutfitResultsPage() {
                 <div className="space-y-4 p-5">
                   <div className="flex items-center justify-between gap-3">
                     <p className="atelier-label">Look {String(index + 1).padStart(2, '0')}</p>
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        favorite(outfit);
-                      }}
-                      className="grid h-10 w-10 place-items-center rounded-[8px] border border-white/10 text-mist transition hover:text-paper"
-                      aria-label="Favorite outfit"
-                    >
-                      <Heart size={18} fill={outfit.isFavorite ? '#e3a59d' : 'none'} strokeWidth={1.4} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          favorite(outfit);
+                        }}
+                        className="grid h-10 w-10 place-items-center rounded-[8px] border border-white/10 text-mist transition hover:text-paper"
+                        aria-label="Favorite outfit"
+                      >
+                        <Heart size={18} fill={outfit.isFavorite ? '#e3a59d' : 'none'} strokeWidth={1.4} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={deletingId === outfit._id}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          deleteOutfit(outfit);
+                        }}
+                        className="grid h-10 w-10 place-items-center rounded-[8px] border border-white/10 text-mist transition hover:text-paper disabled:opacity-60"
+                        aria-label={deletingId === outfit._id ? 'Deleting look' : 'Delete look'}
+                      >
+                        <Trash2 size={18} strokeWidth={1.4} />
+                      </button>
+                    </div>
                   </div>
                   <p className="text-sm leading-6 text-mist">{outfit.description}</p>
                 </div>

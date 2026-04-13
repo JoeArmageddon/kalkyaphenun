@@ -13,6 +13,16 @@ export const getLatestOutfits = () => {
   return value ? JSON.parse(value) : [];
 };
 
+export const removeLatestOutfit = (outfitId) => {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+
+  const next = getLatestOutfits().filter((outfit) => (outfit.id || outfit._id) !== outfitId);
+  saveLatestOutfits(next);
+  return next;
+};
+
 const request = async (path, options = {}) => {
   const headers = {
     ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
@@ -45,6 +55,10 @@ export const api = {
     });
   },
   getItem: (id) => request(`/api/wardrobe/${id}`),
+  deleteItem: (id) =>
+    request(`/api/wardrobe/${id}`, {
+      method: 'DELETE'
+    }),
   updateItem: (id, body) =>
     request(`/api/wardrobe/${id}`, {
       method: 'PATCH',
@@ -57,6 +71,10 @@ export const api = {
     }),
   outfitHistory: () => request('/api/outfits/history'),
   getOutfit: (id) => request(`/api/outfits/${id}`),
+  deleteOutfit: (id) =>
+    request(`/api/outfits/${id}`, {
+      method: 'DELETE'
+    }),
   transcribeVoice: (blob, filename = 'voice.webm') => {
     const form = new FormData();
     form.append('audio', blob, filename);

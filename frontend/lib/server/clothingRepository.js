@@ -70,5 +70,11 @@ export const clothingRepository = {
 
     throwIfError(result);
     return mapClothingRow(result.data);
+  },
+
+  async remove(id, userId) {
+    const result = await getSupabaseAdmin().from(table).delete().eq('id', id).eq('user_id', userId).select('*').single();
+    throwIfError(result);
+    return mapClothingRow(result.data);
   }
 };

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { getSupabaseAdmin } from './supabaseAdmin';
+import { storagePathFromPublicUrl } from './storagePaths';
 
 const bucket = 'clothing-images';
 
@@ -51,3 +52,17 @@ export const uploadToClothingStorage = async ({ file, folder }) =>
     extension: extensionFromFile(file),
     folder
   });
+
+export const removePublicUrlsFromClothingStorage = async (urls = []) => {
+  const paths = urls.map(storagePathFromPublicUrl).filter(Boolean);
+
+  if (!paths.length) {
+    return;
+  }
+
+  const { error } = await getSupabaseAdmin().storage.from(bucket).remove(paths);
+
+  if (error) {
+    throw error;
+  }
+};

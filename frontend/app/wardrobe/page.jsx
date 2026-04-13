@@ -22,6 +22,7 @@ export default function WardrobePage() {
   const [category, setCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [deletingId, setDeletingId] = useState('');
   const [error, setError] = useState('');
 
   const loadItems = async () => {
@@ -72,6 +73,24 @@ export default function WardrobePage() {
     }
   };
 
+  const deleteItem = async (item) => {
+    if (!window.confirm(`Delete ${item.subcategory || item.category}?`)) {
+      return;
+    }
+
+    setDeletingId(item._id);
+    setError('');
+
+    try {
+      await api.deleteItem(item._id);
+      setItems((current) => current.filter((entry) => entry._id !== item._id));
+    } catch (caughtError) {
+      setError(caughtError.message);
+    } finally {
+      setDeletingId('');
+    }
+  };
+
   return (
     <AppShell>
       <section className="space-y-7">
@@ -118,7 +137,7 @@ export default function WardrobePage() {
         ) : filteredItems.length ? (
           <div className="masonry">
             {filteredItems.map((item) => (
-              <WardrobeCard key={item._id} item={item} />
+              <WardrobeCard key={item._id} item={item} onDelete={deleteItem} deleting={deletingId === item._id} />
             ))}
           </div>
         ) : (

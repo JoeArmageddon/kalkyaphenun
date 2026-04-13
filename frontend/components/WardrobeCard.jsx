@@ -1,15 +1,26 @@
 'use client';
 
+import { Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
-export function WardrobeCard({ item }) {
+export function WardrobeCard({ item, onDelete, deleting = false }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      className="masonry-item mb-7"
+      className="masonry-item relative mb-7"
     >
+      <button
+        type="button"
+        onClick={() => onDelete?.(item)}
+        disabled={deleting}
+        className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-[8px] border border-white/10 bg-black/45 text-mist backdrop-blur transition hover:text-paper disabled:opacity-60"
+        aria-label={deleting ? 'Deleting clothing item' : 'Delete clothing item'}
+      >
+        <Trash2 size={16} strokeWidth={1.5} />
+      </button>
+
       <Link href={`/item/${item._id}`} className="group block">
         <div className="atelier-glass overflow-hidden rounded-[8px]">
           <div className="aspect-[3/4] bg-black/20">

@@ -42,5 +42,11 @@ export const outfitRepository = {
     const result = await getSupabaseAdmin().from(table).select('*').eq('id', id).eq('user_id', userId).single();
     throwIfError(result);
     return mapOutfitRow(result.data);
+  },
+
+  async remove(id, userId) {
+    const result = await getSupabaseAdmin().from(table).delete().eq('id', id).eq('user_id', userId).select('*').single();
+    throwIfError(result);
+    return mapOutfitRow(result.data);
   }
 };
