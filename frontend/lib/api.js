@@ -57,9 +57,9 @@ export const api = {
     }),
   outfitHistory: () => request('/api/outfits/history'),
   getOutfit: (id) => request(`/api/outfits/${id}`),
-  transcribeVoice: (blob) => {
+  transcribeVoice: (blob, filename = 'voice.webm') => {
     const form = new FormData();
-    form.append('audio', blob, 'voice.webm');
+    form.append('audio', blob, filename);
 
     return request('/api/voice-to-text', {
       method: 'POST',

@@ -1,65 +1,307 @@
 'use client';
 
-import { Mic, Square } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { Mic, Sparkles, Square } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { api } from '@/lib/api';
 
+const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+
+const STATUS = {
+  idle: '',
+  listening: 'Listening...',
+  processing: 'Turning speech into text...',
+  ready: 'Voice added',
+  unsupported: 'Voice input is not supported in this browser.'
+};
+
+const getSpeechRecognition = () => {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+};
+
+const getSupportedMimeType = () => {
+  if (typeof window === 'undefined' || typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return '';
+  }
+
+  return MIME_TYPES.find((type) => MediaRecorder.isTypeSupported(type)) || '';
+};
+
+const extensionFromMimeType = (mimeType) => {
+  if (mimeType.includes('mp4')) return 'm4a';
+  if (mimeType.includes('ogg')) return 'ogg';
+  if (mimeType.includes('webm')) return 'webm';
+
+  return 'wav';
+};
+
+const normalizeTranscript = (value) => value.replace(/\s+/g, ' ').trim();
+
 export function VoiceButton({ onText, disabled, compact = false }) {
   const [recording, setRecording] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const [status, setStatus] = useState('');
   const recorderRef = useRef(null);
+  const recognitionRef = useRef(null);
+  const streamRef = useRef(null);
   const chunksRef = useRef([]);
+  const mimeTypeRef = useRef('');
 
-  const start = async () => {
-    setStatus('');
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const recorder = new MediaRecorder(stream);
-    recorderRef.current = recorder;
+  const active = recording || processing;
+  const recognitionClass = useMemo(() => getSpeechRecognition(), []);
+
+  const stopStream = () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  };
+
+  const resetRecorder = () => {
+    recorderRef.current = null;
     chunksRef.current = [];
+    mimeTypeRef.current = '';
+    stopStream();
+  };
 
-    recorder.ondataavailable = (event) => {
-      chunksRef.current.push(event.data);
-    };
+  const stopRecognition = () => {
+    if (recognitionRef.current) {
+      recognitionRef.current.onresult = null;
+      recognitionRef.current.onerror = null;
+      recognitionRef.current.onend = null;
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+    }
+  };
 
-    recorder.onstop = async () => {
-      stream.getTracks().forEach((track) => track.stop());
-      setStatus('Listening...');
+  useEffect(() => () => {
+    stopRecognition();
+    resetRecorder();
+  }, []);
 
-      try {
-        const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
-        const payload = await api.transcribeVoice(blob);
-        onText(payload.text);
-        setStatus(payload.text ? 'Voice added' : 'Voice ready after API key setup');
-      } catch (error) {
-        setStatus(error.message);
+  const applyTranscript = async (value) => {
+    const text = normalizeTranscript(value || '');
+
+    if (!text) {
+      setStatus('No speech detected. Try again.');
+      return;
+    }
+
+    await onText(text);
+    setStatus(STATUS.ready);
+  };
+
+  const transcribeRecordedAudio = async () => {
+    setProcessing(true);
+    setStatus(STATUS.processing);
+
+    try {
+      const mimeType = mimeTypeRef.current || 'audio/webm';
+      const blob = new Blob(chunksRef.current, { type: mimeType });
+      const filename = `voice.${extensionFromMimeType(mimeType)}`;
+      const payload = await api.transcribeVoice(blob, filename);
+      await applyTranscript(payload.text);
+    } catch (error) {
+      setStatus(error.message || 'Voice transcription failed.');
+    } finally {
+      setProcessing(false);
+      resetRecorder();
+    }
+  };
+
+  const startBrowserRecognition = () => {
+    if (!recognitionClass) {
+      return false;
+    }
+
+    const recognition = new recognitionClass();
+    let transcript = '';
+
+    recognition.lang = 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    recognition.onresult = (event) => {
+      transcript = Array.from(event.results)
+        .map((result) => result[0]?.transcript || '')
+        .join(' ');
+
+      const finalResult = Array.from(event.results).find((result) => result.isFinal);
+
+      if (finalResult) {
+        setStatus(STATUS.processing);
+      } else {
+        setStatus(STATUS.listening);
       }
     };
 
-    recorder.start();
-    setRecording(true);
+    recognition.onerror = (event) => {
+      const message =
+        event.error === 'not-allowed'
+          ? 'Microphone permission was denied.'
+          : event.error === 'no-speech'
+            ? 'No speech detected. Try again.'
+            : 'Voice recognition failed. Try again.';
+
+      setRecording(false);
+      setProcessing(false);
+      setStatus(message);
+      stopRecognition();
+    };
+
+    recognition.onend = async () => {
+      setRecording(false);
+      recognitionRef.current = null;
+
+      if (!transcript.trim()) {
+        if (!status) {
+          setStatus('No speech detected. Try again.');
+        }
+        return;
+      }
+
+      setProcessing(true);
+      setStatus(STATUS.processing);
+
+      try {
+        await applyTranscript(transcript);
+      } catch (error) {
+        setStatus(error.message || 'Voice recognition failed.');
+      } finally {
+        setProcessing(false);
+      }
+    };
+
+    try {
+      recognitionRef.current = recognition;
+      recognition.start();
+      setRecording(true);
+      setStatus(STATUS.listening);
+      return true;
+    } catch (_error) {
+      recognitionRef.current = null;
+      setRecording(false);
+      setStatus('');
+      return false;
+    }
+  };
+
+  const startRecordedAudio = async () => {
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setStatus(STATUS.unsupported);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = getSupportedMimeType();
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+      streamRef.current = stream;
+      recorderRef.current = recorder;
+      chunksRef.current = [];
+      mimeTypeRef.current = recorder.mimeType || mimeType || 'audio/webm';
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          chunksRef.current.push(event.data);
+        }
+      };
+
+      recorder.onerror = () => {
+        setRecording(false);
+        setProcessing(false);
+        setStatus('Microphone recording failed.');
+        resetRecorder();
+      };
+
+      recorder.onstop = async () => {
+        setRecording(false);
+
+        if (!chunksRef.current.length) {
+          setStatus('No speech detected. Try again.');
+          resetRecorder();
+          return;
+        }
+
+        await transcribeRecordedAudio();
+      };
+
+      recorder.start(250);
+      setRecording(true);
+      setStatus(STATUS.listening);
+    } catch (error) {
+      const message = error?.name === 'NotAllowedError' ? 'Microphone permission was denied.' : 'Unable to access the microphone.';
+      setStatus(message);
+      resetRecorder();
+    }
+  };
+
+  const start = async () => {
+    if (disabled || active) {
+      return;
+    }
+
+    setStatus('');
+
+    if (startBrowserRecognition()) {
+      return;
+    }
+
+    await startRecordedAudio();
   };
 
   const stop = () => {
-    recorderRef.current?.stop();
-    setRecording(false);
+    if (recognitionRef.current) {
+      stopRecognition();
+      setRecording(false);
+      return;
+    }
+
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+      recorderRef.current.stop();
+      setStatus(STATUS.processing);
+    }
   };
 
+  const label = recording ? 'Stop recording' : processing ? 'Processing voice' : 'Voice input';
+
   return (
-    <div>
+    <div className={compact ? 'relative' : ''}>
       <button
         type="button"
-        disabled={disabled}
+        disabled={disabled || processing}
         onClick={recording ? stop : start}
-        className={`flex items-center justify-center gap-2 rounded-[8px] border border-white/[0.15] bg-white/[0.08] font-semibold text-paper transition hover:bg-white/[0.12] disabled:opacity-60 ${
+        className={`group relative isolate flex items-center justify-center gap-2 overflow-hidden rounded-[8px] border font-semibold text-paper transition duration-200 disabled:opacity-60 ${
           compact ? 'h-12 w-12 shrink-0 p-0' : 'w-full px-4 py-3'
+        } ${
+          active
+            ? 'border-white/25 bg-white/[0.12] shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_0_28px_rgba(228,135,255,0.16)]'
+            : 'border-white/[0.15] bg-white/[0.08] hover:bg-white/[0.12]'
         }`}
-        aria-label={recording ? 'Stop recording' : 'Voice input'}
+        aria-label={label}
+        aria-pressed={recording}
       >
-        {recording ? <Square size={18} /> : <Mic size={18} />}
-        {compact ? null : recording ? 'Stop recording' : 'Voice input'}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-[-1px] rounded-[8px] transition-opacity duration-300 ${
+            active ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <span className="voice-glow-gradient absolute inset-0 rounded-[8px]" />
+          <span className="absolute inset-[1px] rounded-[7px] bg-[rgba(18,18,17,0.76)] backdrop-blur-xl" />
+        </span>
+        <span className="relative z-10 flex items-center justify-center gap-2">
+          {recording ? <Square size={18} /> : processing ? <Sparkles size={18} /> : <Mic size={18} />}
+          {compact ? null : label}
+        </span>
       </button>
-      {status && !compact ? <p className="mt-2 text-xs font-semibold text-mist">{status}</p> : null}
+      {status ? (
+        <p className={`mt-2 text-xs font-semibold text-mist ${compact ? 'absolute left-0 top-full z-10 min-w-[12rem]' : ''}`}>{status}</p>
+      ) : null}
     </div>
   );
 }

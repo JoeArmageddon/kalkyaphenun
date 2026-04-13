@@ -120,3 +120,27 @@ textarea {
   background: rgba(201, 215, 192, 0.16);
   color: var(--text);
 }
+
+.voice-glow-gradient {
+  background:
+    linear-gradient(135deg, rgba(255, 132, 196, 0.88), rgba(255, 191, 93, 0.78) 34%, rgba(171, 255, 214, 0.8) 68%, rgba(146, 178, 255, 0.92));
+  filter: saturate(1.15);
+  animation: voice-glow-shift 2.4s linear infinite;
+}
+
+@keyframes voice-glow-shift {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: saturate(1.1) brightness(0.95);
+  }
+
+  50% {
+    transform: scale(1.08) rotate(10deg);
+    filter: saturate(1.2) brightness(1.08);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: saturate(1.1) brightness(0.95);
+  }
+}
