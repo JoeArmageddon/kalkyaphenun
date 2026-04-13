@@ -1,0 +1,22 @@
+{
+  "name": "kal-kya-pehnun",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI-powered full-stack wardrobe assistant.",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace frontend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "seed:wardrobe": "node scripts/seedWardrobe.mjs",
+    "test": "node tests/seedWardrobe.test.mjs && node tests/serverPipeline.test.mjs && npm run lint --workspace frontend",
+    "lint": "npm run lint --workspace frontend",
+    "build": "npm run build --workspace frontend"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7"
+  }
+}
