@@ -15,6 +15,10 @@ create table if not exists public.clothing_items (
   color text not null,
   fit text not null,
   style text not null,
+  formality text not null default 'casual',
+  layering text not null default 'base',
+  weather jsonb not null default '["all"]'::jsonb,
+  aesthetic text not null default 'minimal',
   occasion_tags jsonb not null default '[]'::jsonb,
   season jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
@@ -38,6 +42,18 @@ update public.clothing_items
 set subcategory = category
 where subcategory is null;
 alter table public.clothing_items alter column subcategory set not null;
+alter table public.clothing_items add column if not exists formality text default 'casual';
+update public.clothing_items set formality = 'casual' where formality is null;
+alter table public.clothing_items alter column formality set not null;
+alter table public.clothing_items add column if not exists layering text default 'base';
+update public.clothing_items set layering = 'base' where layering is null;
+alter table public.clothing_items alter column layering set not null;
+alter table public.clothing_items add column if not exists weather jsonb default '["all"]'::jsonb;
+update public.clothing_items set weather = '["all"]'::jsonb where weather is null;
+alter table public.clothing_items alter column weather set not null;
+alter table public.clothing_items add column if not exists aesthetic text default 'minimal';
+update public.clothing_items set aesthetic = 'minimal' where aesthetic is null;
+alter table public.clothing_items alter column aesthetic set not null;
 
 drop policy if exists "Users can read own profile" on public.users;
 create policy "Users can read own profile"

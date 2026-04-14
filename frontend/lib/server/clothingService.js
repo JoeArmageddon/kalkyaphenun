@@ -36,6 +36,10 @@ export const uploadClothingFlow = async ({ userId, file }) => {
       color: 'neutral',
       fit: 'regular',
       style: 'clean',
+      formality: 'casual',
+      layering: 'base',
+      weather: ['all'],
+      aesthetic: 'minimal',
       occasionTags: [],
       season: []
     };

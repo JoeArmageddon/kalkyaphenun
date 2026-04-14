@@ -27,7 +27,7 @@ export function WardrobeCard({ item, onDelete, deleting = false }) {
             <img
               src={item.imageUrl}
               alt={item.category}
-              className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           </div>
         </div>

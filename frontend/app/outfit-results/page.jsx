@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { AppShell } from '@/components/AppShell';
 import { LoadingStrip } from '@/components/LoadingStrip';
-import { api, getLatestOutfits, removeLatestOutfit } from '@/lib/api';
+import { api, consumeLooksToast, getLatestOutfits, removeLatestOutfit } from '@/lib/api';
 
 export default function OutfitResultsPage() {
   const router = useRouter();
@@ -17,8 +17,15 @@ export default function OutfitResultsPage() {
   const [tryingOn, setTryingOn] = useState(false);
   const [deletingId, setDeletingId] = useState('');
   const [error, setError] = useState('');
+  const [toast, setToast] = useState('');
 
   useEffect(() => {
+    const nextToast = consumeLooksToast();
+
+    if (nextToast) {
+      setToast(nextToast);
+    }
+
     const latest = getLatestOutfits();
     setOutfits(latest);
     setSelectedOutfit(latest[0] || null);
@@ -34,6 +41,15 @@ export default function OutfitResultsPage() {
       .catch((caughtError) => setError(caughtError.message))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (!toast) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => setToast(''), 2500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const selectedDescription = useMemo(() => selectedOutfit?.description || '', [selectedOutfit]);
 
@@ -102,6 +118,7 @@ export default function OutfitResultsPage() {
         </div>
 
         {loading ? <LoadingStrip label="Styling your outfit..." /> : null}
+        {toast ? <p className="rounded-[8px] border border-acid/30 bg-acid/10 px-4 py-3 text-sm font-semibold text-acid">{toast}</p> : null}
         {error ? <p className="rounded-[8px] border border-signal/30 bg-signal/10 px-4 py-3 text-sm font-semibold text-signal">{error}</p> : null}
 
         <div className="grid gap-7 lg:grid-cols-[1fr_21rem]">
@@ -116,7 +133,7 @@ export default function OutfitResultsPage() {
               >
                 <div className="relative h-72 bg-black/35">
                   {outfit.imageUrl ? (
-                    <img src={outfit.imageUrl} alt="Generated outfit" className="h-full w-full object-cover grayscale" />
+                    <img src={outfit.imageUrl} alt="Generated outfit" className="h-full w-full object-cover" />
                   ) : (
                     <div className="grid h-full place-items-center text-mist">
                       <Shirt size={54} strokeWidth={1.2} />
@@ -175,7 +192,7 @@ export default function OutfitResultsPage() {
                 <LoadingStrip label="Styling your try-on..." />
               </div>
             ) : null}
-            {tryOnImage ? <img src={tryOnImage} alt="Virtual try-on" className="mt-5 w-full rounded-[8px] object-cover grayscale" /> : null}
+            {tryOnImage ? <img src={tryOnImage} alt="Virtual try-on" className="mt-5 w-full rounded-[8px] object-cover" /> : null}
           </aside>
         </div>
 

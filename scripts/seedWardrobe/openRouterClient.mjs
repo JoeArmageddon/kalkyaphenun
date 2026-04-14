@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-import { parseJsonPayload, normalizeWardrobeDataset } from './validation.mjs';
-import { wardrobeDatasetPrompt } from './prompts.mjs';
+import { normalizeOccasionDataset, parseJsonPayload, normalizeWardrobeDataset } from './validation.mjs';
+import { occasionBatchPrompt, wardrobeDatasetPrompt } from './prompts.mjs';
 
 const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const TEXT_MODEL = process.env.OPENROUTER_TEXT_MODEL || 'openai/gpt-4o-mini';
@@ -27,13 +27,13 @@ const sleep = (ms) =>
     setTimeout(resolve, ms);
   });
 
-const callOpenRouterChat = async ({ model, messages }) => {
+const callOpenRouterChat = async ({ model, messages, temperature = 0.35 }) => {
   const response = await axios.post(
     OPENROUTER_CHAT_URL,
     {
       model,
       messages,
-      temperature: 0.35
+      temperature
     },
     {
       headers: openRouterHeaders(),
@@ -44,11 +44,45 @@ const callOpenRouterChat = async ({ model, messages }) => {
   return response.data?.choices?.[0]?.message?.content || '';
 };
 
+const getNormalizedJson = async ({ prompt, normalizer, attempts = 3 }) => {
+  let lastError;
+
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const content = await callOpenRouterChat({
+        model: TEXT_MODEL,
+        temperature: 0.2,
+        messages: [
+          {
+            role: 'user',
+            content:
+              attempt === 1
+                ? prompt
+                : `${prompt}
+
+Your previous response was not valid parseable JSON. Return valid JSON only. No markdown. No commentary.`
+          }
+        ]
+      });
+
+      return normalizer(parseJsonPayload(content));
+    } catch (error) {
+      lastError = error;
+
+      if (attempt < attempts) {
+        await sleep(800 * attempt);
+      }
+    }
+  }
+
+  throw lastError;
+};
+
 export const generateWardrobe = async () => {
   const itemsByName = new Map();
 
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
-    const missing = 40 - itemsByName.size;
+  for (let attempt = 1; attempt <= 8; attempt += 1) {
+    const missing = 150 - itemsByName.size;
     const prompt =
       attempt === 1
         ? wardrobeDatasetPrompt
@@ -58,26 +92,67 @@ Previous responses produced ${itemsByName.size} valid unique items. Return exact
 Existing names to avoid:
 ${JSON.stringify([...itemsByName.keys()])}`;
 
-    const content = await callOpenRouterChat({
-      model: TEXT_MODEL,
-      messages: [
-        {
-          role: 'user',
-          content: prompt
-        }
-      ]
+    const parsed = await getNormalizedJson({
+      prompt,
+      normalizer: normalizeWardrobeDataset
     });
 
-    normalizeWardrobeDataset(parseJsonPayload(content)).forEach((item) => {
+    parsed.forEach((item) => {
       itemsByName.set(item.name.toLowerCase(), item);
     });
 
-    if (itemsByName.size >= 40) {
-      return [...itemsByName.values()].slice(0, 40);
+    if (itemsByName.size >= 150) {
+      return [...itemsByName.values()].slice(0, 150);
     }
   }
 
-  throw new Error(`Expected 40 wardrobe items, received ${itemsByName.size}`);
+  throw new Error(`Expected 150 wardrobe items, received ${itemsByName.size}`);
+};
+
+export const generateOccasionDataset = async () => {
+  const batches = [
+    ['daily', 18],
+    ['social', 18],
+    ['formal', 16],
+    ['fitness', 14],
+    ['indian events', 20],
+    ['seasonal', 18],
+    ['edge cases', 16]
+  ];
+  const occasions = new Map();
+
+  for (let pass = 1; pass <= 3; pass += 1) {
+    for (const [category, count] of batches) {
+      const missing = Math.max(0, 120 - occasions.size);
+
+      if (missing === 0) {
+        return [...occasions.values()].slice(0, 120);
+      }
+
+      const prompt =
+        pass === 1
+          ? occasionBatchPrompt({ category, count })
+          : `${occasionBatchPrompt({ category, count: Math.min(count, missing) })}
+
+Existing occasion names to avoid:
+${JSON.stringify([...occasions.keys()])}`;
+
+      const parsed = await getNormalizedJson({
+        prompt,
+        normalizer: normalizeOccasionDataset
+      });
+
+      parsed.forEach((item) => {
+        occasions.set(item.occasion, item);
+      });
+    }
+  }
+
+  if (occasions.size < 120) {
+    throw new Error(`Expected at least 120 occasions, received ${occasions.size}`);
+  }
+
+  return [...occasions.values()].slice(0, 120);
 };
 
 const downloadImage = async (url) => {
@@ -142,17 +217,17 @@ const generateImageOnce = async (prompt) => {
   return imageFromGenerationResponse(response.data);
 };
 
-export const generateImage = async (prompt, label = 'image') => {
+export const generateImage = async (prompt, label = 'image', maxAttempts = 2) => {
   let lastError;
 
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
       return await generateImageOnce(prompt);
     } catch (error) {
       lastError = error;
       console.warn(`${label} generation attempt ${attempt} failed: ${error.message}`);
 
-      if (attempt < 3) {
+      if (attempt < maxAttempts) {
         await sleep(1000 * attempt);
       }
     }

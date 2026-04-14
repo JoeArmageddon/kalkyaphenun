@@ -76,7 +76,7 @@ export default function FinalLookPage() {
               <div className="atelier-glass overflow-hidden rounded-[8px]">
                 <div className="relative min-h-[31rem] bg-black/30">
                   {outfit.imageUrl ? (
-                    <img src={outfit.imageUrl} alt="Final outfit mannequin" className="h-full min-h-[31rem] w-full object-cover grayscale" />
+                    <img src={outfit.imageUrl} alt="Final outfit mannequin" className="h-full min-h-[31rem] w-full object-cover" />
                   ) : (
                     <div className="grid min-h-[31rem] place-items-center text-mist">
                       <Shirt size={60} strokeWidth={1.1} />
@@ -90,7 +90,7 @@ export default function FinalLookPage() {
 
               {tryOnImage ? (
                 <div className="atelier-glass overflow-hidden rounded-[8px]">
-                  <img src={tryOnImage} alt="Virtual try-on result" className="w-full object-cover grayscale" />
+                  <img src={tryOnImage} alt="Virtual try-on result" className="w-full object-cover" />
                 </div>
               ) : null}
             </div>
@@ -106,7 +106,7 @@ export default function FinalLookPage() {
                   {items.map((item) => (
                     <div key={item.id || item._id || `${item.category}-${item.color}`} className="flex items-center gap-3 rounded-[8px] border border-white/10 bg-white/[0.04] p-3">
                       {item.imageUrl ? (
-                        <img src={item.imageUrl} alt={item.subcategory || item.category} className="h-14 w-14 rounded-[8px] object-cover grayscale" loading="lazy" />
+                        <img src={item.imageUrl} alt={item.subcategory || item.category} className="h-14 w-14 rounded-[8px] object-cover" loading="lazy" />
                       ) : (
                         <div className="grid h-14 w-14 place-items-center rounded-[8px] bg-white/[0.05] text-mist">
                           <Shirt size={20} strokeWidth={1.2} />

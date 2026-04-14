@@ -1,0 +1,2127 @@
+[
+  {
+    "occasion": "college class",
+    "vibe": "Casual and comfortable",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "overly bright colors"
+    ],
+    "color_preference": "neutral tones",
+    "notes": "Focus on comfort for long hours."
+  },
+  {
+    "occasion": "grocery errands",
+    "vibe": "Practical and easy-going",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "suits",
+      "dress shoes"
+    ],
+    "color_preference": "earthy colors",
+    "notes": "Choose comfortable footwear for walking."
+  },
+  {
+    "occasion": "coffee meet-up",
+    "vibe": "Relaxed yet stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "sweatpants",
+      "flip-flops"
+    ],
+    "color_preference": "soft pastels",
+    "notes": "Layer with a light jacket if it's chilly."
+  },
+  {
+    "occasion": "date night",
+    "vibe": "stylish and confident",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly casual wear",
+      "too many accessories"
+    ],
+    "color_preference": "dark or rich colors",
+    "notes": "A well-fitted shirt can elevate the look."
+  },
+  {
+    "occasion": "casual party",
+    "vibe": "Fun and vibrant",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans with holes",
+      "sneakers"
+    ],
+    "color_preference": "bright colors",
+    "notes": "Mix patterns for a playful look."
+  },
+  {
+    "occasion": "brunch with friends",
+    "vibe": "chill and stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sweatpants",
+      "flip-flops"
+    ],
+    "color_preference": "pastels or light shades",
+    "notes": "A nice polo or casual shirt works well."
+  },
+  {
+    "occasion": "business meeting",
+    "vibe": "Serious and authoritative",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "short sleeves",
+      "denim"
+    ],
+    "color_preference": "navy or charcoal",
+    "notes": "A blazer can elevate the look."
+  },
+  {
+    "occasion": "job interview",
+    "vibe": "confident and prepared",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "bright colors",
+      "casual wear",
+      "excessive accessories"
+    ],
+    "color_preference": "solid, muted tones",
+    "notes": "Dress conservatively to make a strong impression."
+  },
+  {
+    "occasion": "gym workout",
+    "vibe": "Active and functional",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans",
+      "formal shoes"
+    ],
+    "color_preference": "bright or bold colors",
+    "notes": "Opt for moisture-wicking fabrics."
+  },
+  {
+    "occasion": "sports event",
+    "vibe": "Casual and sporty",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal wear",
+      "dress shoes"
+    ],
+    "color_preference": "team colors or casual shades",
+    "notes": "Wear comfortable sneakers and a team jersey."
+  },
+  {
+    "occasion": "haldi ceremony",
+    "vibe": "festive and traditional",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "accessories"
+    ],
+    "avoid": [
+      "jeans",
+      "casual shoes",
+      "dark colors"
+    ],
+    "color_preference": "yellow and bright colors",
+    "notes": "Embrace traditional attire with a modern twist."
+  },
+  {
+    "occasion": "mehendi function",
+    "vibe": "colorful and celebratory",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "accessories"
+    ],
+    "avoid": [
+      "formal wear",
+      "dark colors",
+      "heavy fabrics"
+    ],
+    "color_preference": "vibrant colors",
+    "notes": "Choose comfortable fabrics for a long event."
+  },
+  {
+    "occasion": "wedding reception",
+    "vibe": "elegant and festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "jeans",
+      "sneakers"
+    ],
+    "color_preference": "rich jewel tones",
+    "notes": "Dress to impress; consider traditional attire."
+  },
+  {
+    "occasion": "festive celebration",
+    "vibe": "joyful and vibrant",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "accessories"
+    ],
+    "avoid": [
+      "casual attire",
+      "dark colors",
+      "overly formal wear"
+    ],
+    "color_preference": "bright and festive colors",
+    "notes": "Embrace cultural attire that reflects the occasion."
+  },
+  {
+    "occasion": "summer outing",
+    "vibe": "cool and breezy",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "heavy fabrics",
+      "dark colors",
+      "formal shoes"
+    ],
+    "color_preference": "light colors",
+    "notes": "Choose breathable fabrics for comfort."
+  },
+  {
+    "occasion": "winter gathering",
+    "vibe": "cozy and warm",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "light fabrics",
+      "short sleeves",
+      "thin shoes"
+    ],
+    "color_preference": "warm tones",
+    "notes": "Layer up for warmth while staying stylish."
+  },
+  {
+    "occasion": "rainy day out",
+    "vibe": "practical and stylish",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "light fabrics",
+      "open-toed shoes"
+    ],
+    "color_preference": "dark colors",
+    "notes": "Opt for waterproof outerwear and sturdy footwear."
+  },
+  {
+    "occasion": "airport travel",
+    "vibe": "comfortable and chic",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "tight clothing",
+      "formal shoes",
+      "heavy jackets"
+    ],
+    "color_preference": "neutral colors",
+    "notes": "Choose layers for comfort and style during travel."
+  },
+  {
+    "occasion": "lazy day at home",
+    "vibe": "relaxed and cozy",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms"
+    ],
+    "avoid": [
+      "formal wear",
+      "tight clothing",
+      "heavy fabrics"
+    ],
+    "color_preference": "soft, muted colors",
+    "notes": "Comfort is key; opt for loungewear."
+  },
+  {
+    "occasion": "long drive",
+    "vibe": "comfortable and casual",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "formal attire",
+      "tight jeans",
+      "uncomfortable shoes"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Choose comfortable clothing for a long journey."
+  },
+  {
+    "occasion": "coffee date",
+    "vibe": "Relaxed yet stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sneakers",
+      "overly casual attire"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Opt for a smart-casual look."
+  },
+  {
+    "occasion": "errands day",
+    "vibe": "Functional and easy-going",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal wear",
+      "heavy fabrics"
+    ],
+    "color_preference": "light colors",
+    "notes": "Choose breathable fabrics."
+  },
+  {
+    "occasion": "birthday party",
+    "vibe": "Festive and fun",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans with holes",
+      "plain t-shirts"
+    ],
+    "color_preference": "vibrant colors",
+    "notes": "Add a pop of color to stand out."
+  },
+  {
+    "occasion": "gym session",
+    "vibe": "active and energetic",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans",
+      "formal shoes",
+      "heavy fabrics"
+    ],
+    "color_preference": "bright and motivating colors",
+    "notes": "Choose moisture-wicking fabrics for comfort."
+  },
+  {
+    "occasion": "formal meeting",
+    "vibe": "Professional and polished",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual sneakers",
+      "t-shirts",
+      "jeans"
+    ],
+    "color_preference": "navy, grey, white",
+    "notes": "Opt for a tailored suit and dress shoes."
+  },
+  {
+    "occasion": "festive celebration (diwali)",
+    "vibe": "Joyful and vibrant",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual attire",
+      "dark colors",
+      "jeans"
+    ],
+    "color_preference": "bright colors, gold",
+    "notes": "Opt for a kurta with churidar and traditional sandals."
+  },
+  {
+    "occasion": "casual coffee meet",
+    "vibe": "Relaxed and friendly",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "overly dressed",
+      "sweatpants"
+    ],
+    "color_preference": "neutral tones, soft colors",
+    "notes": "A simple t-shirt with jeans is ideal."
+  },
+  {
+    "occasion": "winter wedding",
+    "vibe": "Warm and sophisticated",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "light fabrics",
+      "short sleeves",
+      "casual shoes"
+    ],
+    "color_preference": "deep jewel tones, black",
+    "notes": "A tailored suit with a warm overcoat is perfect."
+  },
+  {
+    "occasion": "summer party",
+    "vibe": "Bright and fun",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "dark colors",
+      "heavy fabrics",
+      "formal wear"
+    ],
+    "color_preference": "light colors, floral patterns",
+    "notes": "A short-sleeve shirt with chinos is ideal."
+  },
+  {
+    "occasion": "yoga class",
+    "vibe": "Calm and centered",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "heavy fabrics",
+      "denim"
+    ],
+    "color_preference": "pastels",
+    "notes": "Choose stretchy and breathable materials."
+  },
+  {
+    "occasion": "running in the park",
+    "vibe": "Active and refreshing",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "cotton shirts",
+      "flip-flops"
+    ],
+    "color_preference": "neon accents",
+    "notes": "Wear lightweight and supportive shoes."
+  },
+  {
+    "occasion": "basketball game",
+    "vibe": "Competitive and fun",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "formal attire",
+      "loose accessories"
+    ],
+    "color_preference": "team colors",
+    "notes": "Choose breathable shorts and a jersey."
+  },
+  {
+    "occasion": "weekend hiking",
+    "vibe": "Adventurous and relaxed",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "sneakers",
+      "shorts in cold weather"
+    ],
+    "color_preference": "earth tones",
+    "notes": "Layer for temperature changes."
+  },
+  {
+    "occasion": "casual sports meet",
+    "vibe": "Friendly and engaging",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "formal shoes",
+      "tight clothing"
+    ],
+    "color_preference": "bright colors",
+    "notes": "Comfort is key; consider breathable fabrics."
+  },
+  {
+    "occasion": "date at the park",
+    "vibe": "Charming and relaxed",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sweatpants",
+      "flip-flops"
+    ],
+    "color_preference": "neutral tones",
+    "notes": "A smart-casual look works best."
+  },
+  {
+    "occasion": "office fitness challenge",
+    "vibe": "Motivated and professional",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans",
+      "casual sneakers"
+    ],
+    "color_preference": "subtle colors",
+    "notes": "Choose smart athletic wear."
+  },
+  {
+    "occasion": "diwali celebration",
+    "vibe": "Bright and festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "monochrome outfits",
+      "shorts"
+    ],
+    "color_preference": "gold, red",
+    "notes": "Incorporate traditional motifs in your outfit."
+  },
+  {
+    "occasion": "pongal festival",
+    "vibe": "Cultural and vibrant",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "synthetic fabrics",
+      "formal wear"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Light cottons are ideal for the weather."
+  },
+  {
+    "occasion": "navratri garba night",
+    "vibe": "Energetic and Colorful",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "heavy fabrics",
+      "monochrome outfits"
+    ],
+    "color_preference": "colorful and festive",
+    "notes": "Choose a comfortable kurta with dhoti or churidar for easy movement."
+  },
+  {
+    "occasion": "raksha bandhan",
+    "vibe": "Family-oriented and warm",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual t-shirts",
+      "shorts"
+    ],
+    "color_preference": "pastels",
+    "notes": "Opt for a kurta or ethnic wear."
+  },
+  {
+    "occasion": "eid celebration",
+    "vibe": "Joyful and Elegant",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual jeans",
+      "t-shirts",
+      "sneakers"
+    ],
+    "color_preference": "rich colors",
+    "notes": "Opt for a well-fitted sherwani or kurta with traditional footwear."
+  },
+  {
+    "occasion": "bhai dooj",
+    "vibe": "Sibling love and bonding",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly casual outfits",
+      "bright neon colors"
+    ],
+    "color_preference": "soft hues",
+    "notes": "A simple kurta can be a great choice."
+  },
+  {
+    "occasion": "karva chauth",
+    "vibe": "Romantic and Traditional",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual outfits",
+      "shorts",
+      "sneakers"
+    ],
+    "color_preference": "red or maroon",
+    "notes": "Wear a stylish kurta with a matching shawl for the evening rituals."
+  },
+  {
+    "occasion": "makar sankranti",
+    "vibe": "Joyful and Festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal attire",
+      "dark colors",
+      "heavy fabrics"
+    ],
+    "color_preference": "bright and cheerful",
+    "notes": "Wear a light kurta with comfortable pants for kite flying and festivities."
+  },
+  {
+    "occasion": "christmas party",
+    "vibe": "Festive and cheerful",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual shorts",
+      "flip-flops"
+    ],
+    "color_preference": "red, green",
+    "notes": "A smart-casual look works well."
+  },
+  {
+    "occasion": "new year's eve party",
+    "vibe": "Celebratory and stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sneakers",
+      "t-shirts"
+    ],
+    "color_preference": "black, metallics",
+    "notes": "Dress to impress for the countdown."
+  },
+  {
+    "occasion": "family get-together",
+    "vibe": "Casual and relaxed",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly formal attire",
+      "shorts"
+    ],
+    "color_preference": "neutral tones",
+    "notes": "Comfort is key for family gatherings."
+  },
+  {
+    "occasion": "office diwali celebration",
+    "vibe": "Professional yet festive",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual jeans",
+      "t-shirts"
+    ],
+    "color_preference": "subtle festive colors",
+    "notes": "A smart kurta with trousers can work well."
+  },
+  {
+    "occasion": "sangeet night",
+    "vibe": "Musical and fun",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "formal suits"
+    ],
+    "color_preference": "vibrant colors",
+    "notes": "Choose outfits that allow for movement."
+  },
+  {
+    "occasion": "valentine's day date",
+    "vibe": "Romantic and stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly casual outfits",
+      "bright neon colors"
+    ],
+    "color_preference": "red, black",
+    "notes": "Aim for a polished yet approachable look."
+  },
+  {
+    "occasion": "gudi padwa",
+    "vibe": "Cultural and festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "dark colors"
+    ],
+    "color_preference": "bright colors",
+    "notes": "Traditional attire is highly encouraged."
+  },
+  {
+    "occasion": "summer beach day",
+    "vibe": "relaxed and fun",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "heavy fabrics",
+      "formal shoes"
+    ],
+    "color_preference": "light and bright",
+    "notes": "Opt for breathable fabrics and light colors."
+  },
+  {
+    "occasion": "winter office meeting",
+    "vibe": "professional and warm",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "short sleeves",
+      "sneakers"
+    ],
+    "color_preference": "neutral tones",
+    "notes": "Layer with a smart blazer or coat."
+  },
+  {
+    "occasion": "rainy day errands",
+    "vibe": "practical and comfortable",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "white shoes",
+      "light fabrics"
+    ],
+    "color_preference": "dark colors",
+    "notes": "Waterproof outerwear is essential."
+  },
+  {
+    "occasion": "casual college day",
+    "vibe": "laid-back and trendy",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal wear",
+      "overly baggy clothes"
+    ],
+    "color_preference": "vibrant colors",
+    "notes": "Mix and match with fun patterns."
+  },
+  {
+    "occasion": "reception dinner",
+    "vibe": "elegant and sophisticated",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "bright patterns"
+    ],
+    "color_preference": "dark or muted tones",
+    "notes": "A tailored suit is recommended."
+  },
+  {
+    "occasion": "winter party",
+    "vibe": "festive and warm",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "light fabrics",
+      "short sleeves"
+    ],
+    "color_preference": "rich jewel tones",
+    "notes": "Layer with a stylish coat."
+  },
+  {
+    "occasion": "weekend brunch",
+    "vibe": "Chic and relaxed",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "gym wear",
+      "overly formal attire"
+    ],
+    "color_preference": "bright or pastel colors",
+    "notes": "Pair a smart casual shirt with chinos."
+  },
+  {
+    "occasion": "casual date night",
+    "vibe": "Stylish yet comfortable",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sneakers",
+      "overly formal suits"
+    ],
+    "color_preference": "dark or rich colors",
+    "notes": "A nice shirt with fitted jeans works well."
+  },
+  {
+    "occasion": "office meeting",
+    "vibe": "Professional and polished",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual shoes",
+      "t-shirts"
+    ],
+    "color_preference": "navy or grey",
+    "notes": "A blazer over a dress shirt is ideal."
+  },
+  {
+    "occasion": "campus presentation",
+    "vibe": "professional yet approachable",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly formal attire",
+      "casual sneakers"
+    ],
+    "color_preference": "neutral tones",
+    "notes": "Opt for a smart-casual look to balance professionalism and comfort."
+  },
+  {
+    "occasion": "weekend errands",
+    "vibe": "relaxed and practical",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "dress shirts",
+      "overly tight clothing"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Comfort is key; opt for breathable fabrics."
+  },
+  {
+    "occasion": "coffee catch-up",
+    "vibe": "laid-back and approachable",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sweatpants",
+      "flip-flops",
+      "overly formal attire"
+    ],
+    "color_preference": "soft pastels",
+    "notes": "Choose a relaxed outfit that feels effortless."
+  },
+  {
+    "occasion": "first date",
+    "vibe": "charming and stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "graphic tees",
+      "sneakers",
+      "overly casual shorts"
+    ],
+    "color_preference": "dark colors for a sleek look",
+    "notes": "Dress to impress while staying true to your style."
+  },
+  {
+    "occasion": "casual gathering",
+    "vibe": "friendly and fun",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal wear",
+      "suits",
+      "overly dressy shoes"
+    ],
+    "color_preference": "bright and cheerful colors",
+    "notes": "Keep it light and comfortable for socializing."
+  },
+  {
+    "occasion": "outdoor brunch",
+    "vibe": "fresh and vibrant",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "heavy fabrics",
+      "dark colors",
+      "formal shoes"
+    ],
+    "color_preference": "light and airy colors",
+    "notes": "Opt for breathable fabrics suitable for outdoor settings."
+  },
+  {
+    "occasion": "corporate meeting",
+    "vibe": "professional and authoritative",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual shoes",
+      "denim",
+      "short sleeves"
+    ],
+    "color_preference": "navy or charcoal",
+    "notes": "A tailored look will enhance your professional image."
+  },
+  {
+    "occasion": "local sports game",
+    "vibe": "enthusiastic and casual",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal attire",
+      "dress shoes",
+      "overly tight clothing"
+    ],
+    "color_preference": "team colors or casual wear",
+    "notes": "Wear something comfortable for cheering."
+  },
+  {
+    "occasion": "weekend bbq",
+    "vibe": "relaxed and fun",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "heavy fabrics"
+    ],
+    "color_preference": "bright colors",
+    "notes": "Choose breathable fabrics and light colors for a sunny day."
+  },
+  {
+    "occasion": "art gallery opening",
+    "vibe": "creative and stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "jeans with holes",
+      "t-shirts"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Incorporate unique accessories to express your personal style."
+  },
+  {
+    "occasion": "outdoor movie night",
+    "vibe": "casual and cozy",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal attire",
+      "shorts if chilly"
+    ],
+    "color_preference": "dark colors",
+    "notes": "Layer up for warmth and comfort while keeping it laid-back."
+  },
+  {
+    "occasion": "networking event",
+    "vibe": "professional and engaging",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "loud patterns"
+    ],
+    "color_preference": "classic colors",
+    "notes": "Aim for a polished look that encourages conversation."
+  },
+  {
+    "occasion": "diwali puja",
+    "vibe": "traditional and festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "western wear",
+      "casual fabrics"
+    ],
+    "color_preference": "vibrant colors",
+    "notes": "Embrace traditional attire with a modern twist."
+  },
+  {
+    "occasion": "weekend road trip",
+    "vibe": "adventurous and comfortable",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "tight clothing",
+      "formal shoes"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Prioritize comfort for long hours in the car."
+  },
+  {
+    "occasion": "summer music festival",
+    "vibe": "vibrant and energetic",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal attire",
+      "heavy fabrics"
+    ],
+    "color_preference": "bright and bold",
+    "notes": "Express yourself with fun prints and accessories."
+  },
+  {
+    "occasion": "formal dinner party",
+    "vibe": "elegant and refined",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual shoes",
+      "denim"
+    ],
+    "color_preference": "dark and muted",
+    "notes": "A tailored suit is ideal for a sophisticated look."
+  },
+  {
+    "occasion": "winter hiking",
+    "vibe": "active and warm",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "lightweight fabrics",
+      "formal wear"
+    ],
+    "color_preference": "cool tones",
+    "notes": "Layer up for warmth and choose sturdy footwear."
+  },
+  {
+    "occasion": "casual family gathering",
+    "vibe": "comfortable and friendly",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly formal attire",
+      "loud prints"
+    ],
+    "color_preference": "soft colors",
+    "notes": "Keep it simple and relaxed for family time."
+  },
+  {
+    "occasion": "festive holi celebration",
+    "vibe": "colorful and joyous",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "expensive fabrics",
+      "formal shoes"
+    ],
+    "color_preference": "bright colors",
+    "notes": "Wear clothes you don't mind getting stained."
+  },
+  {
+    "occasion": "casual coffee catch-up",
+    "vibe": "laid-back and friendly",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overdressed outfits",
+      "formal shoes"
+    ],
+    "color_preference": "neutral tones",
+    "notes": "Keep it simple and comfortable for a relaxed vibe."
+  },
+  {
+    "occasion": "winter sports event",
+    "vibe": "active and sporty",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal attire",
+      "light fabrics"
+    ],
+    "color_preference": "bold colors",
+    "notes": "Dress in layers and wear appropriate footwear for the weather."
+  },
+  {
+    "occasion": "traditional raksha bandhan",
+    "vibe": "cultural and familial",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "denim"
+    ],
+    "color_preference": "rich colors",
+    "notes": "Choose traditional attire to honor the occasion."
+  },
+  {
+    "occasion": "summer picnic",
+    "vibe": "relaxed and cheerful",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal attire",
+      "heavy fabrics"
+    ],
+    "color_preference": "light colors",
+    "notes": "Comfortable and breathable fabrics are key."
+  },
+  {
+    "occasion": "formal networking event",
+    "vibe": "Professional and polished",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual footwear",
+      "bright colors",
+      "denim"
+    ],
+    "color_preference": "navy, gray, black",
+    "notes": "Opt for tailored suits and classic dress shoes."
+  },
+  {
+    "occasion": "corporate presentation",
+    "vibe": "Confident and authoritative",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "short sleeves",
+      "sneakers",
+      "loud patterns"
+    ],
+    "color_preference": "white, charcoal, deep blue",
+    "notes": "Choose a well-fitted blazer and polished shoes."
+  },
+  {
+    "occasion": "formal dinner with clients",
+    "vibe": "Elegant and respectful",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual attire",
+      "bright colors",
+      "excessive accessories"
+    ],
+    "color_preference": "black, burgundy, cream",
+    "notes": "Consider a dress shirt with tailored trousers."
+  },
+  {
+    "occasion": "job fair",
+    "vibe": "Approachable yet professional",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "jeans",
+      "t-shirts",
+      "flip-flops"
+    ],
+    "color_preference": "navy, gray, white",
+    "notes": "Wear a blazer over a smart shirt for a balanced look."
+  },
+  {
+    "occasion": "formal family gathering",
+    "vibe": "Respectful and traditional",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "loud prints",
+      "shorts"
+    ],
+    "color_preference": "earth tones, pastels",
+    "notes": "A kurta with churidar or formal trousers works well."
+  },
+  {
+    "occasion": "diwali formal event",
+    "vibe": "Festive and elegant",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "western casuals",
+      "dark colors",
+      "denim"
+    ],
+    "color_preference": "gold, red, green",
+    "notes": "Opt for traditional attire like a sherwani or kurta."
+  },
+  {
+    "occasion": "winter gala",
+    "vibe": "Sophisticated and warm",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "light fabrics",
+      "casual shoes",
+      "bright colors"
+    ],
+    "color_preference": "deep jewel tones, black",
+    "notes": "A tuxedo with a warm overcoat is ideal."
+  },
+  {
+    "occasion": "summer wedding",
+    "vibe": "Bright and celebratory",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "dark colors",
+      "heavy fabrics",
+      "casual footwear"
+    ],
+    "color_preference": "light pastels, whites",
+    "notes": "A light suit with breathable fabric is recommended."
+  },
+  {
+    "occasion": "festive eid gathering",
+    "vibe": "Joyful and respectful",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "short sleeves",
+      "bright patterns"
+    ],
+    "color_preference": "white, gold, navy",
+    "notes": "A kurta with a shawl adds a festive touch."
+  },
+  {
+    "occasion": "formal interview",
+    "vibe": "Confident and professional",
+    "formality": "formal",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual shoes",
+      "bright colors",
+      "shorts"
+    ],
+    "color_preference": "black, gray, white",
+    "notes": "A tailored suit with a crisp shirt is essential."
+  },
+  {
+    "occasion": "networking brunch",
+    "vibe": "Casual yet polished",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sneakers",
+      "t-shirts",
+      "shorts"
+    ],
+    "color_preference": "soft colors, neutrals",
+    "notes": "Smart-casual attire like chinos and a blazer works well."
+  },
+  {
+    "occasion": "airport business trip",
+    "vibe": "Comfortable yet stylish",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "sweatpants",
+      "flip-flops",
+      "overly casual wear"
+    ],
+    "color_preference": "neutral tones, navy",
+    "notes": "Layering is key; consider a smart jacket over a casual shirt."
+  },
+  {
+    "occasion": "long drive with friends",
+    "vibe": "Relaxed and comfortable",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "tight clothing",
+      "heavy fabrics"
+    ],
+    "color_preference": "earthy tones, denim",
+    "notes": "Comfortable jeans and a breathable shirt are ideal."
+  },
+  {
+    "occasion": "casual family dinner",
+    "vibe": "Warm and inviting",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "overly formal attire",
+      "loud patterns",
+      "shorts"
+    ],
+    "color_preference": "soft colors, pastels",
+    "notes": "A smart-casual look with chinos and a polo works well."
+  },
+  {
+    "occasion": "winter festival celebration",
+    "vibe": "Joyful and festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "light fabrics",
+      "casual wear",
+      "bright colors"
+    ],
+    "color_preference": "rich colors, warm tones",
+    "notes": "A warm shawl over traditional attire adds elegance."
+  },
+  {
+    "occasion": "morning run",
+    "vibe": "energetic",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal shoes",
+      "heavy outerwear"
+    ],
+    "color_preference": "bright",
+    "notes": "Focus on breathable fabrics and moisture-wicking materials."
+  },
+  {
+    "occasion": "fitness class",
+    "vibe": "motivational",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "jeans",
+      "formal shirts"
+    ],
+    "color_preference": "neutral",
+    "notes": "Choose flexible and comfortable attire for movement."
+  },
+  {
+    "occasion": "sports practice",
+    "vibe": "team-oriented",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "dress shoes",
+      "tight clothing"
+    ],
+    "color_preference": "team colors",
+    "notes": "Wear your team's colors or logo for team spirit."
+  },
+  {
+    "occasion": "weekend hike",
+    "vibe": "adventurous",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "flip-flops",
+      "formal attire"
+    ],
+    "color_preference": "earth tones",
+    "notes": "Opt for durable and weather-appropriate gear."
+  },
+  {
+    "occasion": "outdoor sports game",
+    "vibe": "casual",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "formal jackets",
+      "dress shoes"
+    ],
+    "color_preference": "team colors",
+    "notes": "Dress comfortably to enjoy the game."
+  },
+  {
+    "occasion": "indoor cycling session",
+    "vibe": "high-energy",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "heavy fabrics",
+      "loose clothing"
+    ],
+    "color_preference": "vibrant",
+    "notes": "Choose fitted clothing for better performance."
+  },
+  {
+    "occasion": "personal training session",
+    "vibe": "focused",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans",
+      "formal wear"
+    ],
+    "color_preference": "dark",
+    "notes": "Wear comfortable and supportive gear."
+  },
+  {
+    "occasion": "fitness expo",
+    "vibe": "informative",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "sneakers",
+      "casual shorts"
+    ],
+    "color_preference": "neutral",
+    "notes": "Balance comfort with a polished look."
+  },
+  {
+    "occasion": "running club meetup",
+    "vibe": "community",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "formal attire",
+      "heavy accessories"
+    ],
+    "color_preference": "bright",
+    "notes": "Wear breathable fabrics and comfortable shoes."
+  },
+  {
+    "occasion": "sports tournament",
+    "vibe": "competitive",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "dress shoes",
+      "formal shirts"
+    ],
+    "color_preference": "team colors",
+    "notes": "Dress to support your team and stay comfortable."
+  },
+  {
+    "occasion": "fitness retreat",
+    "vibe": "relaxing",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "jeans",
+      "heavy fabrics"
+    ],
+    "color_preference": "soft pastels",
+    "notes": "Choose comfortable yet stylish outfits for various activities."
+  },
+  {
+    "occasion": "martial arts class",
+    "vibe": "disciplined",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "formal shoes",
+      "tight clothing"
+    ],
+    "color_preference": "neutral",
+    "notes": "Wear flexible and breathable clothing."
+  },
+  {
+    "occasion": "charity run",
+    "vibe": "community-focused",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear"
+    ],
+    "avoid": [
+      "formal attire",
+      "heavy accessories"
+    ],
+    "color_preference": "bright",
+    "notes": "Opt for comfortable and functional gear."
+  },
+  {
+    "occasion": "fitness influencer event",
+    "vibe": "trendy",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "sweatpants",
+      "old sneakers"
+    ],
+    "color_preference": "stylish",
+    "notes": "Dress to impress while maintaining comfort."
+  },
+  {
+    "occasion": "diwali pooja",
+    "vibe": "Festive and Spiritual",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual fabrics",
+      "dark colors",
+      "shorts"
+    ],
+    "color_preference": "bright and vibrant",
+    "notes": "Opt for ethnic wear like kurta or sherwani, paired with traditional footwear."
+  },
+  {
+    "occasion": "raksha bandhan celebration",
+    "vibe": "Family-Oriented and Joyful",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "jeans",
+      "t-shirts",
+      "sneakers"
+    ],
+    "color_preference": "pastel or bright shades",
+    "notes": "Wear a traditional outfit like a kurta with a light shawl for a festive look."
+  },
+  {
+    "occasion": "holi festival",
+    "vibe": "Playful and Colorful",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "expensive fabrics",
+      "formal wear",
+      "dark colors"
+    ],
+    "color_preference": "white or light colors (for colors to show)",
+    "notes": "Opt for a white cotton kurta and comfortable shoes that can get messy."
+  },
+  {
+    "occasion": "pongal celebration",
+    "vibe": "Cultural and Festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual wear",
+      "formal suits",
+      "dark colors"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Choose a traditional dhoti and kurta for a cultural touch."
+  },
+  {
+    "occasion": "summer rooftop party",
+    "vibe": "Chill and vibrant",
+    "formality": "smart",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "footwear",
+      "accessories"
+    ],
+    "avoid": [
+      "heavy outerwear",
+      "formal shoes",
+      "dark colors"
+    ],
+    "color_preference": "light and bright colors",
+    "notes": "Opt for breathable fabrics and stylish sunglasses."
+  },
+  {
+    "occasion": "winter family gathering",
+    "vibe": "Cozy and warm",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "shorts",
+      "sandals",
+      "thin fabrics"
+    ],
+    "color_preference": "earthy tones",
+    "notes": "Layering is key; consider a stylish scarf."
+  },
+  {
+    "occasion": "rainy day outing",
+    "vibe": "Casual and practical",
+    "formality": "casual",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "footwear"
+    ],
+    "avoid": [
+      "light fabrics",
+      "open-toed shoes",
+      "white colors"
+    ],
+    "color_preference": "dark and water-resistant colors",
+    "notes": "Waterproof footwear and a stylish raincoat are essential."
+  },
+  {
+    "occasion": "festive winter celebration",
+    "vibe": "Traditional and festive",
+    "formality": "traditional",
+    "allowed_categories": [
+      "tops",
+      "bottoms",
+      "outerwear",
+      "accessories"
+    ],
+    "avoid": [
+      "casual sneakers",
+      "jeans",
+      "plain t-shirts"
+    ],
+    "color_preference": "rich jewel tones",
+    "notes": "Incorporate ethnic wear elements for a festive touch."
+  }
+]

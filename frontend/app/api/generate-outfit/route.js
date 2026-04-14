@@ -24,10 +24,7 @@ export async function POST(request) {
 
     return jsonResponse({
       ...result,
-      stored: {
-        table: 'outfits',
-        fields: ['user_id', 'items', 'description', 'image_url']
-      },
+      requiresSelection: true,
       calls: ['Supabase clothing_items query', 'OpenRouter GPT-4o-mini outfit plan', 'OpenRouter Mayank persona rewrite', 'OpenRouter image generation']
     });
   } catch (error) {

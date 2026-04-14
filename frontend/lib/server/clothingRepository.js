@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from './supabaseAdmin';
 import { mapClothingRow } from './mappers';
+import { invalidateWardrobeCache } from './wardrobeCache';
 
 const table = 'clothing_items';
 
@@ -10,7 +11,7 @@ const throwIfError = ({ error }) => {
 };
 
 export const clothingRepository = {
-  async listByUser(userId, limit = 80) {
+  async listByUser(userId, limit = 200) {
     const result = await getSupabaseAdmin()
       .from(table)
       .select('*')
@@ -34,6 +35,10 @@ export const clothingRepository = {
         color: item.color,
         fit: item.fit,
         style: item.style,
+        formality: item.formality || 'casual',
+        layering: item.layering || 'base',
+        weather: item.weather || ['all'],
+        aesthetic: item.aesthetic || 'minimal',
         occasion_tags: item.occasionTags,
         season: item.season
       })
@@ -41,6 +46,7 @@ export const clothingRepository = {
       .single();
 
     throwIfError(result);
+    invalidateWardrobeCache(item.userId);
     return mapClothingRow(result.data);
   },
 
@@ -59,6 +65,10 @@ export const clothingRepository = {
         ...(updates.color !== undefined ? { color: updates.color } : {}),
         ...(updates.fit !== undefined ? { fit: updates.fit } : {}),
         ...(updates.style !== undefined ? { style: updates.style } : {}),
+        ...(updates.formality !== undefined ? { formality: updates.formality } : {}),
+        ...(updates.layering !== undefined ? { layering: updates.layering } : {}),
+        ...(updates.weather !== undefined ? { weather: updates.weather } : {}),
+        ...(updates.aesthetic !== undefined ? { aesthetic: updates.aesthetic } : {}),
         ...(updates.occasionTags !== undefined ? { occasion_tags: updates.occasionTags } : {}),
         ...(updates.season !== undefined ? { season: updates.season } : {}),
         ...(updates.mannequinUrl !== undefined ? { mannequin_url: updates.mannequinUrl } : {})
@@ -69,12 +79,14 @@ export const clothingRepository = {
       .single();
 
     throwIfError(result);
+    invalidateWardrobeCache(userId);
     return mapClothingRow(result.data);
   },
 
   async remove(id, userId) {
     const result = await getSupabaseAdmin().from(table).delete().eq('id', id).eq('user_id', userId).select('*').single();
     throwIfError(result);
+    invalidateWardrobeCache(userId);
     return mapClothingRow(result.data);
   }
 };

@@ -10,6 +10,10 @@ export const mapClothingRow = (row) => ({
   color: row.color,
   fit: row.fit,
   style: row.style,
+  formality: row.formality || 'casual',
+  layering: row.layering || 'base',
+  weather: row.weather || ['all'],
+  aesthetic: row.aesthetic || 'minimal',
   occasionTags: row.occasion_tags || [],
   season: row.season || [],
   createdAt: row.created_at

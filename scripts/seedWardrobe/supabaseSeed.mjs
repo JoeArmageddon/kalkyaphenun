@@ -46,6 +46,10 @@ export const insertItem = async ({ supabase, userId, item, productImageUrl, mann
       color: item.color,
       fit: item.fit,
       style: item.style,
+      formality: item.formality,
+      layering: item.layering,
+      weather: item.weather,
+      aesthetic: item.aesthetic,
       occasion_tags: item.occasion_tags,
       season: item.season
     })
@@ -57,6 +61,14 @@ export const insertItem = async ({ supabase, userId, item, productImageUrl, mann
   }
 
   return data;
+};
+
+export const clearWardrobeForUser = async ({ supabase, userId }) => {
+  const { error } = await supabase.from('clothing_items').delete().eq('user_id', userId);
+
+  if (error) {
+    throw error;
+  }
 };
 
 export const ensureDemoUser = async ({ supabase, userId, email }) => {

@@ -74,10 +74,10 @@ export default function ItemPage() {
           <div className="grid gap-7 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
             <div className="space-y-4">
               <div className="atelier-glass overflow-hidden rounded-[8px]">
-                <img src={item.mannequinImageUrl || item.imageUrl} alt={item.category} className="h-[29rem] w-full object-cover grayscale sm:h-[38rem]" />
+                <img src={item.mannequinImageUrl || item.imageUrl} alt={item.category} className="h-[29rem] w-full object-cover sm:h-[38rem]" />
               </div>
               {item.mannequinImageUrl ? (
-                <img src={item.imageUrl} alt={`${item.category} upload`} className="h-44 w-full rounded-[8px] object-cover grayscale opacity-80" />
+                <img src={item.imageUrl} alt={`${item.category} upload`} className="h-44 w-full rounded-[8px] object-cover opacity-80" />
               ) : (
                 <div className="atelier-glass rounded-[8px] p-4 text-sm font-semibold text-mist">Generating mannequin...</div>
               )}

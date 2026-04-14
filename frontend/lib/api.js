@@ -1,4 +1,5 @@
 const OUTFITS_KEY = 'kal-kya-pehnun-latest-outfits';
+const LOOKS_TOAST_KEY = 'kal-kya-pehnun-looks-toast';
 
 export const saveLatestOutfits = (outfits) => {
   window.localStorage.setItem(OUTFITS_KEY, JSON.stringify(outfits));
@@ -21,6 +22,28 @@ export const removeLatestOutfit = (outfitId) => {
   const next = getLatestOutfits().filter((outfit) => (outfit.id || outfit._id) !== outfitId);
   saveLatestOutfits(next);
   return next;
+};
+
+export const queueLooksToast = (message) => {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  window.sessionStorage.setItem(LOOKS_TOAST_KEY, message);
+};
+
+export const consumeLooksToast = () => {
+  if (typeof window === 'undefined') {
+    return '';
+  }
+
+  const message = window.sessionStorage.getItem(LOOKS_TOAST_KEY) || '';
+
+  if (message) {
+    window.sessionStorage.removeItem(LOOKS_TOAST_KEY);
+  }
+
+  return message;
 };
 
 const request = async (path, options = {}) => {
@@ -68,6 +91,11 @@ export const api = {
     request('/api/generate-outfit', {
       method: 'POST',
       body: JSON.stringify(body)
+    }),
+  saveOutfit: (outfit) =>
+    request('/api/outfits', {
+      method: 'POST',
+      body: JSON.stringify({ outfit })
     }),
   outfitHistory: () => request('/api/outfits/history'),
   getOutfit: (id) => request(`/api/outfits/${id}`),

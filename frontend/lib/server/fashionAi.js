@@ -11,6 +11,10 @@ const validateTags = (value) => ({
   color: value.color?.toString() || 'neutral',
   fit: value.fit?.toString() || 'regular',
   style: value.style?.toString() || 'clean',
+  formality: value.formality?.toString() || 'casual',
+  layering: value.layering?.toString() || 'base',
+  weather: asArray(value.weather).length ? asArray(value.weather) : ['all'],
+  aesthetic: value.aesthetic?.toString() || 'minimal',
   occasionTags: asArray(value.occasion_tags),
   season: asArray(value.season)
 });
@@ -39,7 +43,7 @@ export const analyzeClothing = async (imageUrl) =>
           {
             type: 'text',
             text:
-              'You are a fashion expert. Analyze this clothing item and return JSON only: { "category": "", "subcategory": "", "color": "", "fit": "", "style": "", "occasion_tags": [], "season": [] }. Use categories like tops, bottoms, outerwear, footwear, accessories. Use specific subcategories like oversized t-shirt, kurta, chinos, loafers.'
+              'You are a fashion expert. Analyze this clothing item and return JSON only: { "category": "", "subcategory": "", "color": "", "fit": "", "style": "", "formality": "", "layering": "", "weather": [], "aesthetic": "", "occasion_tags": [], "season": [] }. Use categories like tops, bottoms, outerwear, footwear, accessories. Use specific subcategories like oversized t-shirt, kurta, chinos, loafers.'
           },
           {
             type: 'image_url',
@@ -64,14 +68,14 @@ export const generateImageUrlFromPrompt = async (prompt, { folder = 'generated',
   });
 };
 
-export const generateOutfitPlan = async ({ items, occasion, timeOfDay, style }) =>
+export const generateOutfitPlan = async ({ items, occasion, occasionConfig, timeOfDay, style, retryFeedback }) =>
   callOpenRouterJson({
     model: textModel,
     validate: validateOutfits,
     messages: [
       {
         role: 'user',
-        content: `You are a personal stylist for a modern Indian male wardrobe.\n\nWardrobe:\n${JSON.stringify(items)}\n\nContext:\n- Occasion: ${occasion}\n- Time: ${timeOfDay}\n- Style: ${style}\n\nRules:\n- Return 2 to 3 outfits only\n- Only use given wardrobe items\n- Ensure color harmony with neutral anchors and one statement piece at most\n- Balance fit proportions, for example oversized top with cleaner bottoms\n- Keep combinations realistic for Indian weather and social context\n- Use traditional pieces for Haldi, Mehendi, Reception, and other wedding contexts when available\n\nReturn JSON:\n[{ "outfit": ["item_id"], "description": "" }]`
+        content: `You are a professional stylist.\n\nWardrobe:\n${JSON.stringify(items)}\n\nOccasion:\n${JSON.stringify(occasionConfig)}\n\nContext:\n- Occasion name: ${occasion}\n- Time: ${timeOfDay}\n- Style direction: ${style}\n${retryFeedback ? `- Retry feedback: ${retryFeedback}\n` : ''}\nRules:\n- follow occasion strictly\n- ensure color harmony\n- balance fit\n- ensure realism\n- avoid repeating exact previous combinations\n- include footwear in every outfit\n- return 3 noticeably different looks, not minor variations\n- vary the hero pieces across the 3 looks whenever the wardrobe allows\n- do not reuse the same top in multiple looks unless there are no strong alternatives\n- do not reuse the same bottom in multiple looks unless there are no strong alternatives\n- avoid reusing the same footwear across all 3 looks unless the wardrobe is very limited\n- make each description explain what makes that look distinct\n- Return exactly 3 outfits\n\nReturn JSON:\n[{ "outfit": ["item_id"], "description": "" }]`
       }
     ]
   });

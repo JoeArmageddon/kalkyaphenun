@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "npm run dev --workspace frontend",
     "dev:frontend": "npm run dev --workspace frontend",
+    "generate:occasions": "node scripts/generateOccasions.mjs",
     "seed:wardrobe": "node scripts/seedWardrobe.mjs",
     "test": "node tests/seedWardrobe.test.mjs && node tests/serverPipeline.test.mjs && npm run lint --workspace frontend",
     "lint": "npm run lint --workspace frontend",
